@@ -1,0 +1,164 @@
+<!-- LUXURY HERO CAROUSEL - FULLY FIXED & READY TO USE -->
+<section id="luxury-hero" style="position:relative;width:100%;margin-top:-100px;padding:0;overflow:hidden;background:#000;">
+  
+  <div class="lux-wrapper" style="position:relative;width:100%;height:100vh;min-height:650px;color:#fff;overflow:hidden;">
+    
+    <!-- Slides -->
+    <div id="lux-slides">
+      <div class="lux-slide active" data-type="video" data-duration="5000" 
+           data-title="" data-text="Crafting timeless weddings with elegance and perfection">
+        <video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 14s ease;">
+          <source src="assets/videos/video9.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="lux-slide" data-type="image" data-duration="3500"
+           data-title="" data-text="Luxury events that leave a lasting impression">
+        <img src="assets/images/decoration3.png" loading="lazy" style="width:100%;height:100%;object-fit:cover;transform:scale(1.4);filter:blur(6px);animation:zoomBlurIn 12s forwards;">
+      </div>
+      <div class="lux-slide" data-type="video" data-duration="5000"
+           data-title="" data-text="Where every moment becomes a memory">
+        <video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;">
+          <source src="assets/videos/video5.mp4" type="video/mp4">
+        </video>
+      </div>
+      <!-- Add more slides if needed -->
+      <div class="lux-slide" data-type="image" data-duration="3500"
+           data-title="" data-text="Floral artistry meets breathtaking design">
+        <img src="assets/images/wedding2.png" loading="lazy" style="width:100%;height:100%;object-fit:cover;filter:blur(20px);animation:blurIn 10s forwards;">
+      </div>
+      <div class="lux-slide" data-type="image" data-duration="3500"
+           data-title="" data-text="Your perfect day starts here">
+        <img src="assets/images/decoration2.png" loading="lazy" style="width:100%;height:100%;object-fit:cover;transform:scale(1.3);animation:zoomIn 12s forwards;">
+      </div>
+    </div>
+
+    <!-- Overlay Content - Text + CTA Button (now clearly visible) -->
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:10;width:90%;max-width:1200px;pointer-events:none;">
+      <h1 id="lux-title" style="font-family:'Playfair Display',serif;font-size:7rem;margin:0 0 25px;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,0.8);opacity:0;transform:translateY(40px);transition:all 1.4s ease;pointer-events:auto;">
+        Unforgettable Moments of Hospitality Services
+      </h1>
+      <p id="lux-text" style="font-size:1.8rem;max-width:950px;margin:0 auto 50px;line-height:1.7;color:#fff;opacity:0;transform:translateY(30px);transition:all 1.4s ease 0.4s;pointer-events:auto;">
+        Crafting timeless weddings with elegance and perfection 
+      </p>
+      
+      <!-- CTA BUTTON - NOW VISIBLE & CLICKABLE -->
+      <a href="contact.php" style="display:inline-block;background:#FF6D00;color:#fff;padding:15px 50px;font-size:1.0rem;font-weight:400;border:none;border-radius:50px;cursor:pointer;box-shadow:0 20px 50px rgba(255,109,0,0.6);text-transform:uppercase;letter-spacing:3px;opacity:0;transform:translateY(30px);transition:all 1s ease 0.8s;pointer-events:auto;text-decoration:none;">
+        Hospitality Provided from Us.
+      </a>
+    </div>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Navigation Arrows -->
+    <div onclick="luxPrev()" style="position:absolute;left:30px;top:50%;transform:translateY(-50%);width:70px;height:70px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:30px;transition:all .4s;" onmouseover="this.style.background='#FF6D00'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+      <i class="fas fa-chevron-left"></i>
+    </div>
+    <div onclick="luxNext()" style="position:absolute;right:30px;top:50%;transform:translateY(-50%);width:70px;height:70px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:30px;transition:all .4s;" onmouseover="this.style.background='#FF6D00'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+      <i class="fas fa-chevron-right"></i>
+    </div>
+
+    <!-- Bottom Right Controls: Play/Pause + Mute/Unmute (Small & Clean) -->
+    <div style="position:absolute;bottom:30px;right:30px;display:flex;gap:12px;z-index:30;">
+      <!-- Play/Pause Button -->
+      <div id="lux-play" onclick="luxTogglePlay()" style="width:48px;height:48px;background:rgba(0,0,0,0.6);border:2px solid #FF6D00;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;">
+        <i class="fas fa-pause"></i>
+      </div>
+      <!-- Mute/Unmute Button (only shows on video slides) -->
+      <div id="lux-mute" onclick="luxToggleMute()" style="width:48px;height:48px;background:rgba(0,0,0,0.6);border:2px solid #FF6D00;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;font-size:18px;">
+        <i class="fas fa-volume-mute"></i>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div style="position:absolute;bottom:35px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:25;">
+      <span class="lux-dot active" onclick="luxGo(0)"></span>
+      <span class="lux-dot" onclick="luxGo(1)"></span>
+      <span class="lux-dot" onclick="luxGo(2)"></span>
+      <span class="lux-dot" onclick="luxGo(3)"></span>
+      <span class="lux-dot" onclick="luxGo(4)"></span>
+    </div>
+  </div>
+
+  <!-- Animations & Scoped Styles -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap');
+    #luxury-hero * {box-sizing:border-box;margin:0;padding:0;}
+    #luxury-hero .lux-slide {position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease;}
+    #luxury-hero .lux-slide.active {opacity:1;z-index:1;}
+    .lux-dot {width:12px;height:12px;background:rgba(255,255,255,0.5);border-radius:50%;cursor:pointer;transition:all .4s;}
+    .lux-dot.active {background:#FF6D00;transform:scale(1.4);box-shadow:0 0 20px #FF6D00;}
+    
+    @keyframes zoomIn {from{transform:scale(1.4)}to{transform:scale(1)}}
+    @keyframes blurIn {from{filter:blur(20px)}to{filter:blur(0)}}
+    @keyframes zoomBlurIn {from{transform:scale(1.5);filter:blur(10px)}to{transform:scale(1.05);filter:blur(0)}}
+
+    @media (max-width:992px){
+      #luxury-hero #lux-title{font-size:5.5rem;}
+      #luxury-hero #lux-text{font-size:1.5rem;}
+      #luxury-hero a{padding:20px 60px;font-size:1.4rem;}
+    }
+    @media (max-width:768px){
+      #luxury-hero #lux-title{font-size:4rem;}
+      #luxury-hero #lux-text{font-size:1.3rem;}
+    }
+  </style>
+
+  <!-- Self-Contained JavaScript -->
+  <script>
+    (function(){
+      const slides = document.querySelectorAll('#luxury-hero .lux-slide');
+      const dots = document.querySelectorAll('#luxury-hero .lux-dot');
+      let i = 0, timer = null, playing = true, muted = true;
+
+      function show(n){
+        slides.forEach((s,j)=> s.classList.toggle('active', j===n));
+        dots.forEach((d,j)=> d.classList.toggle('active', j===n));
+        
+        document.getElementById('lux-title').textContent = slides[n].dataset.title;
+        document.getElementById('lux-text').textContent = slides[n].dataset.text;
+
+        // Animate text + CTA
+        document.querySelectorAll('#lux-title, #lux-text, #luxury-hero a').forEach((el, idx) => {
+          el.style.opacity = 0;
+          el.style.transform = 'translateY(30px)';
+          setTimeout(() => {
+            el.style.opacity = 1;
+            el.style.transform = 'translateY(0)';
+          }, 200 + idx * 300);
+        });
+
+        // Show/hide mute button
+        const isVideo = slides[n].dataset.type === 'video';
+        document.getElementById('lux-mute').style.display = isVideo ? 'flex' : 'none';
+        document.getElementById('lux-mute').innerHTML = muted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+      }
+
+      function start(){
+        clearInterval(timer);
+        timer = setInterval(luxNext, slides[i].dataset.duration || 4000);
+      }
+
+      window.luxNext = ()=>{ i = (i + 1) % slides.length; show(i); start(); }
+      window.luxPrev = ()=>{ i = (i - 1 + slides.length) % slides.length; show(i); start(); }
+      window.luxGo = (n)=>{ i = n; show(i); start(); }
+      window.luxTogglePlay = ()=>{
+        playing = !playing;
+        document.querySelector('#lux-play i').className = playing ? 'fas fa-pause' : 'fas fa-play';
+        playing ? start() : clearInterval(timer);
+      }
+      window.luxToggleMute = ()=>{
+        muted = !muted;
+        slides.forEach(s => { const v = s.querySelector('video'); if(v) v.muted = muted; });
+        document.getElementById('lux-mute').innerHTML = muted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+      }
+
+      show(0);
+      start();
+
+      // Pause on hover
+      document.querySelector('.lux-wrapper').addEventListener('mouseenter', ()=>clearInterval(timer));
+      document.querySelector('.lux-wrapper').addEventListener('mouseleave', ()=>{ if(playing) start(); });
+    })();
+  </script>
+</section>
